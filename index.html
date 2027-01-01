@@ -378,7 +378,7 @@ body.quiz-mode .card{
 .feedback.ok{background:var(--green-bg); color:var(--green);}
 .feedback.bad{background:var(--red-bg); color:var(--red);}
 .noteBox{
-  margin-top:26px; padding-top:18px;
+  margin-top:52px; padding-top:22px;
   border-top:1px solid var(--border);
 }
 .noteLabel{
@@ -485,7 +485,42 @@ body.quiz-mode .card{
 
 .customSetupCard{
   background:var(--card); border:1px solid var(--border); border-radius:16px;
-  padding:15px 13.5px; box-shadow:var(--shadow); margin-bottom:15px;
+  padding:18px 16px; box-shadow:var(--shadow); margin-bottom:15px;
+}
+.setupSection{
+  margin-bottom:18px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.setupSection:last-of-type{
+  margin-bottom:10px;
+  padding-bottom:0;
+  border-bottom:none;
+}
+.setupLabel{
+  font-size:13.5px; font-weight:800; color:var(--text);
+  margin-bottom:11px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.setupHint{font-size:11px; font-weight:600; color:var(--muted);}
+.setupChips{display:flex; flex-wrap:wrap; gap:8px;}
+.setupChip{
+  padding:8px 14px; border-radius:11px;
+  border:1.5px solid var(--border); background:var(--bg);
+  color:var(--text); font-size:12.5px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:all .15s ease;
+}
+.setupChip.active{
+  background:var(--primary); border-color:var(--primary); color:#fff;
+}
+.setupInput{
+  width:100%; margin-top:12px; padding:10.5px 13px;
+  border-radius:11px; border:1.5px solid var(--border);
+  background:var(--bg); color:var(--text);
+  font-family:inherit; font-size:13px; font-weight:700; outline:none;
+}
+.setupInput:focus{border-color:var(--primary);}
+.timeStepper{
+  display:flex; align-items:center; gap:9px; direction:ltr;
 }
 .setupSection{margin-bottom:15px;}
 .setupSection:last-of-type{margin-bottom:8px;}
@@ -2274,7 +2309,7 @@ function showMenu(){
     </div>
   `;
 
-  app.innerHTML = `<div class="season">${resumeCardHtml}${favBtnHtml}${unsolvedBtnHtml}${customQuizBtnHtml}${chaptersHeadingHtml}${chaptersListHtml}</div>`;
+  app.innerHTML = `<div class="season">${resumeCardHtml}${customQuizBtnHtml}${favBtnHtml}${unsolvedBtnHtml}${chaptersHeadingHtml}${chaptersListHtml}</div>`;
 
   const resumeBtn = document.getElementById('resumeBtn');
   if(resumeBtn){
